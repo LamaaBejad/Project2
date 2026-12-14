@@ -1,15 +1,33 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Route route1 = new Route("Abha", "Khamis Mushait", 40);
+        Route route2 = new Route("Riyadh", "Diriyah", 60);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Car car1 = new Car("C101", route1, 4);
+        Car car2 = new Car("C102", route2, 0);
+
+        Passenger[] passengers = new Passenger[2];
+        passengers[0] = new Subscribers("\n Lama", "P1");
+        passengers[1] = new NonSubscribers("Sara", "P2", true);
+
+        Car[] cars = {car1, car2};
+
+        for (int i = 0; i < passengers.length; i++) {
+
+            try {
+                passengers[i].reserveCar(cars[i]);
+                System.out.println(passengers[i].getName() + " reserved car " + cars[i].getCode());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
+
+        System.out.println();
+
+        for (int i = 0; i < passengers.length; i++) {
+            passengers[i].displayInfo();
+            System.out.println();
         }
     }
 }
