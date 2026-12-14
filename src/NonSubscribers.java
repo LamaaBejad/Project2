@@ -17,7 +17,7 @@ public class NonSubscribers extends Passenger {
     @Override
     public void reserveCar(Car car) throws IllegalArgumentException {
         if (car.getMaxCapacity() == 0) {
-            throw new IllegalArgumentException("Car " + car.getCode() + " is full ");
+            throw new IllegalArgumentException("Car " + car.getCode() + " is full");
         }
         setReservedCar(car);
         double price = car.getRoute().getPrice();
@@ -28,4 +28,14 @@ public class NonSubscribers extends Passenger {
         }
     }
 
+    @Override
+    public void displayInfo() {
+        System.out.println("=*=*=*=*= Non-Subscribers =*=*=*=*=");
+        super.displayInfo();
+        if (discountCoupon) {
+            System.out.println("Discount Coupon: Available (10% off)");
+        } else {
+            System.out.println("Discount Coupon: Not Available");
+        }
+    }
 }

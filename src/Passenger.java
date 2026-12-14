@@ -29,8 +29,8 @@ public abstract class Passenger {
         return reservedCar;
     }
 
-    public void setReservedCar(Car reserved) {
-        this.reservedCar = reserved;
+    public void setReservedCar(Car reservedCar) {
+        this.reservedCar = reservedCar;
     }
 
     public double getTripCost() {
@@ -60,4 +60,3 @@ public abstract class Passenger {
         }
     }
 }
-
